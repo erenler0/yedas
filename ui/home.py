@@ -9,7 +9,7 @@ import streamlit as st
 from streamlit_folium import st_folium
 
 from src import db
-from src.maps import outage_map
+from src.excel_io import dataframe_to_xlsx_bytes
 from src.reports import affected_outages_jpg
 from src.services import filter_window, load_sites_cached, load_yedas_cached, persist_and_match
 from src.utils import duration_hours, fmt_dt, from_iso
