@@ -101,10 +101,12 @@ def render() -> None:
     st.dataframe(filtered[detail_columns], use_container_width=True, hide_index=True)
     st.caption(f"Gösterilen saha: {len(filtered)} / {len(df)}")
 
-    jpg = affected_outages_jpg(filtered.to_dict("records"), selected_province, selected_district)
-    st.download_button(
-        "Kesinti çıktısını JPG indir",
-        data=jpg,
-        file_name="yedas_kesinti_ciktisi.jpg",
-        mime="image/jpeg",
+    excel = dataframe_to_xlsx_bytes(filtered, "Kesinti")
+
+st.download_button(
+    "Kesinti çıktısını Excel indir",
+    data=excel,
+    file_name="yedas_kesinti_ciktisi.xlsx",
+    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+)
     )
