@@ -1,3 +1,4 @@
+
 """Ana ekran: canlı YEDAŞ kesintileri, poligon eşleştirme, harita."""
 
 from __future__ import annotations
@@ -9,8 +10,7 @@ import streamlit as st
 from streamlit_folium import st_folium
 
 from src import db
-from src.reports import affected_outages_jpg
-from src.reports import affected_outages_jpg
+from src.excel_io import dataframe_to_xlsx_bytes
 from src.services import filter_window, load_sites_cached, load_yedas_cached, persist_and_match
 from src.utils import duration_hours, fmt_dt, from_iso
 
@@ -101,9 +101,10 @@ def render() -> None:
     st.dataframe(filtered[detail_columns], use_container_width=True, hide_index=True)
     st.caption(f"Gösterilen saha: {len(filtered)} / {len(df)}")
 
-    jpg = affected_outages_jpg(filtered.to_dict("records"), selected_province, selected_district)
+    excel = dataframe_to_xlsx_bytes(filtered[detail_columns], "Kesinti")
     st.download_button(
-        "Kesinti çıktısını JPG indir",
-        data=jpg,
-        file_name="yedas_kesinti_ciktisi.jpg",
-        mime="image/jpeg",
+        "Kesinti çıktısını Excel indir",
+        data=excel,
+        file_name="yedas_kesinti_ciktisi.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    )
